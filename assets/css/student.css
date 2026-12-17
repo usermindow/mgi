@@ -1,0 +1,34 @@
+html{scroll-padding-top:110px}
+.advice,.choices,.talk{padding:clamp(48px,6vw,90px) 0}
+.advice .container,.choices .container>div,.student-footer .container{display:grid;gap:24px}
+.advice .container{grid-template-columns:2fr 3fr}
+.choices .container>div{grid-template-columns:repeat(3,1fr)}
+.choices article{display:flex;flex-direction:column;padding:28px;border:1px solid #dde3f2;border-radius:14px;background:#fff}
+.choices article>div{margin-top:auto}
+.choices h3{font-size:23px;margin:12px 0}
+.choices h2,.advice h2,.talk h2{font-size:clamp(30px,3.1vw,44px);line-height:1.12;margin:12px 0 30px}
+.advice small,.choices small{color:#324ec6;font-weight:700;letter-spacing:1.3px}
+.advice{background:#f5f7fc}
+.advice details{border-bottom:1px solid #d4dded;padding:20px 0}
+.advice summary{display:flex;justify-content:space-between;gap:20px;cursor:pointer;font-size:18px;font-weight:600;color:#111b40;line-height:1.4}
+.advice summary::after{content:'+';color:#2b4eff;font-size:24px}
+.advice details[open] summary::after{content:'−'}
+.advice p{margin:14px 24px 0 0}
+.advice a,.choices a{color:#2346cb;font-weight:600}
+.advice a:hover,.choices a:hover,.student-footer a:hover{text-decoration:underline}
+.talk{background:#142557}
+.talk .container{display:flex;justify-content:space-between;align-items:center;gap:28px}
+.talk h1,.talk h2,.talk p,.talk a,.student-footer,.student-footer a{color:white}
+.talk h2{margin:0 0 12px}
+.talk p{max-width:620px;margin:0}
+.talk .e-btn{white-space:nowrap}
+.student-footer{background:#0b1736;padding:40px 0;line-height:1.8}
+.student-footer .container{grid-template-columns:repeat(4,1fr);align-items:center}
+.student-footer img{max-width:190px;background:white;border-radius:6px;padding:8px}
+.project{padding:18px 20px;border-left:3px solid #2b4eff;background:#f3f6ff}
+.project p{margin:5px 0 0}
+.course-intro{margin:-8px 0 28px}
+.mi .mid .e-btn{padding-inline:16px;height:auto;line-height:1.4;padding-block:15px}
+.header__search input{padding-right:44px}
+@media(max-width:991px){.advice .container,.choices .container>div,.student-footer .container{grid-template-columns:1fr}.talk .container{flex-direction:column;align-items:flex-start}.advice h2{margin-bottom:0}}
+@media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content h1.hero__title{font-size:44px}.choices article{padding:22px}}

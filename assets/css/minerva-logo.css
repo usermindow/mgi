@@ -1,0 +1,3 @@
+img[src$="/minerva-blue.svg"]{width:clamp(148px,14vw,205px);max-width:100%;height:auto}
+footer img[src$="/minerva-blue.svg"],img.logo-white[src$="/minerva-blue.svg"]{background:white;padding:7px 10px;border-radius:6px}
+.loading-content img[src$="/minerva-blue.svg"]{width:240px;max-width:75vw}

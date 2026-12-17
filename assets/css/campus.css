@@ -1,0 +1,24 @@
+.campus-grid{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1.24;position:relative;margin:35px auto;max-width:610px}
+.campus-grid img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:16px;box-shadow:0 12px 25px #12245212}
+.campus-grid img:first-child{grid-row:span 2;object-position:45% center}
+.campus-label{font-size:12px;font-weight:700;letter-spacing:2px;color:#2746c6;margin-bottom:20px}
+.hero__content h1.hero__title{font-size:clamp(48px,5.6vw,84px);line-height:1.02;margin-bottom:22px}
+.hero__content h1.hero__title span{display:block;font-size:inherit;font-weight:inherit;color:#2b4eff}
+.hero__content-2 h1.hero__title span{color:white}
+.mic a{overflow:hidden;border:0;min-width:0}
+.mic a .programme-photo{width:calc(100% + 56px);max-width:none;aspect-ratio:1.85;object-fit:cover;object-position:center 38%;margin:-28px -28px 24px}
+.programme-feature{display:grid;grid-template-columns:38% 1fr;max-width:1090px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #10154a12;background:white}
+.programme-feature>img{width:100%;height:100%;object-fit:cover}
+.programme-feature .mid{margin:0;border-radius:0;padding:clamp(26px,4vw,54px)}
+@media(min-width:800px){
+.mil a{display:grid;grid-template-columns:30% 1fr;gap:6px 32px;padding:0 28px 0 0}
+.mil a .programme-photo{grid-row:1/5;width:100%;height:100%;margin:0;min-height:196px}
+.mil small{margin-top:22px}.mil a h3,.mil a p{margin:0}.mil b{margin-bottom:22px}
+}
+@media(max-width:799px){.programme-feature{display:block}.programme-feature>img{height:260px;object-position:center 35%}.campus-grid{gap:8px}.hero__area.hero__height{height:auto;padding:80px 0 25px}.campus-grid img{border-radius:10px}}
+@media(max-width:420px){.mic{grid-template-columns:100%}}
+.hero__area.hero__height{min-height:0;padding:clamp(125px,10vw,160px) 0 55px}
+.hero__content-wrapper.mt-90{margin-top:0}
+.campus-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.campus-grid img{min-width:0}
+@media(max-width:767px){.hero__area.hero__height{padding:125px 0 15px}.hero__area .hero__content{margin-bottom:0}.campus-grid{margin-top:28px}}
