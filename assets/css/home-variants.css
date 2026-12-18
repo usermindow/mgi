@@ -37,3 +37,10 @@
 .panorama article{min-height:530px;padding:54px 0 168px}.panorama .slider__content p{font-size:17px;line-height:1.5}.panorama .spot-links button{font-size:12px;line-height:1.25;padding:3px;height:72px}.panorama .spot-links button[aria-pressed=true]{height:82px;margin-top:-10px}.panorama .arrows{bottom:98px;left:5%}.panorama .slider__overlay:after{background:#061733a8}
 }
 @media(prefers-reduced-motion:reduce){.home-show *{transition:none!important}}
+
+.turquoise .hero__content .course-cap{display:block;position:static;width:clamp(42px,4.5vw,62px);height:auto;margin:0 0 14px;pointer-events:none}
+.turquoise .course-cap + h1.hero__title{margin-top:0}
+@media(prefers-reduced-motion:no-preference){
+ .turquoise .course-cap{animation:cap-float 3s ease-in-out infinite alternate}
+ @keyframes cap-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+}
