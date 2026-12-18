@@ -24,3 +24,8 @@ body>footer.student-footer .container{grid-template-columns:1.2fr 1fr 1fr 1fr 1.
 .mgi-social span{margin-right:auto}
 @media(max-width:1199px){body>footer.student-footer .container{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:767px){body>footer.student-footer .container{grid-template-columns:repeat(2,minmax(0,1fr))}.student-footer .container>div:first-child,.student-footer .container>div:nth-child(5){grid-column:1/-1}.mgi-social span{width:100%}}
+
+body .student-footer a.mgi-download{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;background:#ffbf42;color:#102457;font-size:14px;font-weight:700;line-height:1.3;margin-bottom:14px;max-width:230px}
+.mgi-download b{font-size:22px}
+.mgi-download small{display:block;margin-top:4px;font-size:12px;font-weight:500}
+body .student-footer a.mgi-download:hover{background:#ffda83;color:#102457;text-decoration:none}
