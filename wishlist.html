@@ -68,7 +68,9 @@
 <div class="main-menu">
 <nav id="mobile-menu"><ul><li class="has-dropdown"><a href="index.html">Home</a><ul class="submenu"><li><a href="index.html">Home Style 1</a></li><li><a href="index-2.html">Home Style 2</a></li><li><a href="index-3.html">Home Style 3</a></li></ul></li><li class="has-dropdown"><a href="course-grid.html">Courses</a><ul class="submenu"><li><a href="course-grid.html">Course Grid</a></li><li><a href="course-list.html">Course List</a></li><li><a href="course-sidebar.html">Course Sidebar</a></li><li><a href="index.html#compare">Compare Courses</a></li></ul></li><li class="has-dropdown"><a href="about.html">About</a><ul class="submenu"><li><a href="about.html">About Minerva</a></li><li><a href="about.html#faq">Student Guide</a></li><li><a href="admission.html">Admissions</a></li></ul></li><li><a href="index.html#faq">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </div>
-
+<div class="header__btn ml-20 d-none d-sm-block">
+<div class="enquiry-actions"><a class="e-btn apply-cta" href="admission.html">Apply now</a><button type="button" class="e-btn enquiry-cta" data-enquiry-open>Enquiry now</button></div>
+</div>
 <div class="sidebar__menu d-xl-none">
 <button type="button" aria-label="Open menu" class="sidebar-toggle-btn ml-30" id="sidebar-toggle">
 <span class="line"></span>
@@ -91,7 +93,7 @@
 <div class="sidebar__area">
 <div class="sidebar__wrapper">
 <div class="sidebar__close">
-<button class="sidebar__close-btn" id="sidebar__close-btn" aria-label="Close menu" aria-label="Close menu">
+<button class="sidebar__close-btn" id="sidebar__close-btn" aria-label="Close menu">
 <span><i class="fal fa-times"></i></span>
 <span>close</span>
 </button>
@@ -156,7 +158,7 @@
 <script src="assets/js/main.js"></script>
 
 <!-- shared:enquiry -->
-<button type="button" class="enquiry-edge-tab" data-enquiry-open aria-haspopup="dialog">Enquire Now</button>
+<button type="button" class="enquiry-edge-tab" data-enquiry-drawer-open aria-haspopup="dialog">Enquire Now</button>
 <div class="enquiry-backdrop" data-enquiry-modal hidden>
 <section class="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
 <button type="button" class="enquiry-close" aria-label="Close enquiry form" data-enquiry-close>×</button>
@@ -171,6 +173,20 @@
 <p class="enquiry-note">Your enquiry will open in your email app for you to review and send. We do not collect OTPs or save this form on the website.</p>
 <button class="enquiry-submit" type="submit">Continue to email ↗</button>
 </form></section></div>
+<div class="enquiry-drawer-backdrop" data-enquiry-drawer hidden><aside class="enquiry-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+<div class="drawer-head"><div><span>MINERVA · DEHRADUN</span><h2 id="drawer-title">Enquire Now</h2></div><button type="button" class="enquiry-close" aria-label="Close enquiry panel" data-drawer-close>×</button></div>
+<p class="drawer-intro">Share a few details and our admissions team can guide you to a course.</p>
+<form action="mailto:minerva.dehradun@gmail.com" class="enquiry-form" enctype="text/plain" method="get">
+<label>Student full name<input autocomplete="name" maxlength="90" name="Student name" placeholder="Enter student full name" required=""/></label>
+<label>Email address<input autocomplete="email" maxlength="150" name="Email" placeholder="Enter your email ID" required="" type="email"/></label>
+<div class="enquiry-row"><label>Country code<select name="Country code"><option>+91 India</option><option>Other country</option></select></label><label>Mobile number<input autocomplete="tel" inputmode="tel" name="Mobile" pattern="[0-9+() -]{7,20}" placeholder="Enter your mobile number" required="" type="tel"/></label></div>
+<div class="enquiry-row"><label>State<input autocomplete="address-level1" maxlength="80" name="State" placeholder="Select or enter state" required=""/></label><label>City<input autocomplete="address-level2" maxlength="80" name="City" placeholder="Enter city" required=""/></label></div>
+<div class="enquiry-row"><label>Course<select name="Course" required=""><option value="">Select course</option><option>BFA · Fine Arts</option><option>B.Sc. Fashion Designing</option><option>B.Sc. Animation</option><option>B.Sc. Information Technology</option><option>B.Sc. Computer Science</option><option>BCA</option><option>BBA</option><option>BHA</option><option>B.Sc. Nursing</option><option>GNM</option><option>MFA</option><option>MHA</option><option>MPH</option><option>Diploma and certificate courses</option></select></label><label>Specialisation<input maxlength="100" name="Specialisation" placeholder="Enter specialisation (optional)"/></label></div>
+<label class="enquiry-consent"><input name="Consent" required="" type="checkbox" value="Yes"/><span>I agree that Minerva may contact me about this enquiry.</span></label>
+<p class="enquiry-note">Your enquiry will open in your email app for you to review and send. We do not collect OTPs or save this form on the website.</p>
+<button class="enquiry-submit" type="submit">Continue to email ↗</button>
+</form>
+</aside></div>
 <!-- /shared:enquiry -->
 <script src="assets/js/enquiry.js"></script>
 </body>
