@@ -1,3 +1,11 @@
 img[src$="/minerva-blue.svg"]{width:clamp(148px,14vw,205px);max-width:100%;height:auto}
 footer img[src$="/minerva-blue.svg"],img.logo-white[src$="/minerva-blue.svg"]{background:white;padding:7px 10px;border-radius:6px}
 .loading-content img[src$="/minerva-blue.svg"]{width:240px;max-width:75vw}
+.header__left{align-items:center}
+.header__left .logo{flex:none}
+.header__left .logo a{display:block;line-height:0}
+.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(180px,14vw,224px);max-width:none;height:auto}
+.header__left .header__category{margin-left:16px;padding-left:16px;padding-top:0}
+@media(max-width:1399px){.header__left .header__category{display:none!important}}
+@media(max-width:991px){.header__right .header__search{display:none!important}}
+@media(max-width:575px){.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(134px,42vw,178px)}}
