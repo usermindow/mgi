@@ -33,11 +33,21 @@ html{scroll-padding-top:110px}
 @media(max-width:991px){.advice .container,.choices .container>div,.student-footer .container{grid-template-columns:1fr}.talk .container{flex-direction:column;align-items:flex-start}.advice h2{margin-bottom:0}}
 @media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content h1.hero__title{font-size:44px}.choices article{padding:22px}}
 
-.mgi-values{padding:clamp(36px,5vw,76px) 0;background:#fff}
-.mgi-values .container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.mgi-values article{background:#043147;border-radius:20px;padding:34px clamp(22px,2vw,34px) 38px;box-shadow:0 9px 24px #10245720}
-.mgi-values svg{display:block;margin:0 auto 20px}
-.mgi-values h2{font-size:clamp(26px,2.2vw,34px);color:white;text-align:center;margin:0 0 16px}
-.mgi-values p{font-size:17px;line-height:1.65;color:#edf6ff;margin:0;text-align:left}
-.mgi-values strong{color:#ffda80}
-@media(max-width:991px){.mgi-values .container{grid-template-columns:1fr}.mgi-values article{padding:26px}.mgi-values svg{width:58px;height:58px;margin-bottom:14px}}
+.mgi-values{padding:32px 0;background:white}
+.mgi-values .container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mgi-values article{display:flex;flex-direction:column;align-items:flex-start;background:#043147;border-radius:16px;padding:20px 24px;box-shadow:0 5px 16px #10245714}
+.mgi-values h2{display:flex;align-items:center;gap:13px;font-size:23px;color:white;margin:0}
+.mgi-values svg{width:42px;height:42px;flex:none}
+.mgi-values article p{font-size:16px;line-height:1.5;color:#e1eef6;margin:12px 0 8px}
+.mgi-values .value-more{margin-top:auto;padding:5px 0;background:none;border:0;font-weight:600;color:#ffda80}
+.mgi-values .value-more:hover{text-decoration:underline}
+.mgi-values button:focus-visible{outline:3px solid #ffba40;outline-offset:3px}
+.mgi-values dialog{position:fixed;inset:0;margin:auto;width:min(490px,92vw);height:fit-content;max-height:85vh;overflow:auto;background:white;border:0;border-radius:18px;padding:0;box-shadow:0 20px 80px #00152e55}
+.mgi-values dialog::backdrop{background:rgba(4,22,46,.65)}
+.mgi-values dialog h2{background:#043147;padding:22px 60px 22px 24px}
+.mgi-values dialog p{font-size:18px;color:#243952;line-height:1.65;padding:26px;margin:0}
+.mgi-values dialog strong{color:#2047c8}
+.mgi-values .value-close{position:absolute;top:21px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff20;color:white;font-size:28px;line-height:1}
+body:has(.mgi-values dialog[open]){overflow:hidden}
+@media(max-width:991px){.mgi-values article{padding:16px}.mgi-values h2{font-size:20px;gap:9px}.mgi-values svg{width:34px;height:34px}}
+@media(max-width:767px){.mgi-values .container{grid-template-columns:1fr;gap:12px}.mgi-values{padding:22px 0}.mgi-values article p{margin:8px 0 4px}}
