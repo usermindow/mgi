@@ -11,3 +11,15 @@
 .fashion-layout details p{padding:0 22px 20px;margin:0}
 .fashion-layout a:hover,.fashion-layout summary:hover{color:#244bea}
 @media(max-width:800px){.fashion-layout{grid-template-columns:1fr;gap:8px;padding:28px 0}.fashion-layout summary,.fashion-layout a{grid-template-columns:1fr auto;gap:6px;padding:16px}.fashion-layout span{grid-column:1/-1}}
+
+#student-work{max-width:1114px;padding-block:32px 60px}
+.studio-filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.studio-filters label{position:relative;cursor:pointer}
+.studio-filters input{position:absolute;opacity:0}
+.studio-filters span{display:block;padding:10px 16px;background:#edf2ff;color:#173975;border-radius:24px;font-weight:600}
+.studio-filters input:checked+span{background:#244bea;color:white}
+.studio-filters input:focus-visible+span{outline:3px solid orange}
+.studio-grid{display:none;order:1;width:100%;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+.studio-filters label:has(:checked)+.studio-grid{display:grid}
+.studio-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+@media(max-width:600px){.studio-grid{grid-template-columns:1fr 1fr;gap:10px}.studio-grid img:first-child{grid-column:1/-1;aspect-ratio:1.5}.studio-filters span{font-size:14px;padding:8px 10px}}

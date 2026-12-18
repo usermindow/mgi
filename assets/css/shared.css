@@ -14,3 +14,13 @@ body>footer.student-footer a:hover{text-decoration:underline}
 html{scroll-padding-top:110px}
 @media(max-width:991px){body>footer.student-footer .container{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:575px){body>footer.student-footer .container{grid-template-columns:1fr}#header-sticky .header__right{min-height:68px}}
+
+body>footer.student-footer .container{grid-template-columns:1.2fr 1fr 1fr 1fr 1.35fr;align-items:start;font-size:15px;line-height:1.6}
+.student-footer h3{color:white;font-size:18px;margin-bottom:16px}
+.student-footer a,.student-footer button{display:block;margin-bottom:7px;overflow-wrap:anywhere;color:#dae4ff;background:none;padding:0;text-align:left}
+.student-footer img{margin-bottom:12px}
+.student-footer button:hover{color:white;text-decoration:underline}
+.mgi-social{grid-column:1/-1;border-top:1px solid #ffffff38;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 22px}
+.mgi-social span{margin-right:auto}
+@media(max-width:1199px){body>footer.student-footer .container{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:767px){body>footer.student-footer .container{grid-template-columns:repeat(2,minmax(0,1fr))}.student-footer .container>div:first-child,.student-footer .container>div:nth-child(5){grid-column:1/-1}.mgi-social span{width:100%}}
