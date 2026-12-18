@@ -3,8 +3,6 @@ body>header #header-sticky{position:relative;animation:none;padding-inline:clamp
 #header-sticky .container-fluid{max-width:1460px}
 #header-sticky .header__right{min-height:78px}
 #header-sticky .sidebar-toggle-btn{background:none;border:none;padding:0}
-#header-sticky .header__search input{background:#f3f6fc;padding-right:44px}
-#header-sticky .header__search button{right:15px}
 body>.sidebar__area{z-index:1002}
 body>.body-overlay{z-index:1001}
 body .spotlight,body .hero__area.hero__height{padding-top:clamp(32px,4vw,70px)}
