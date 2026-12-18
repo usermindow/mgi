@@ -32,3 +32,12 @@ html{scroll-padding-top:110px}
 .header__search input{padding-right:44px}
 @media(max-width:991px){.advice .container,.choices .container>div,.student-footer .container{grid-template-columns:1fr}.talk .container{flex-direction:column;align-items:flex-start}.advice h2{margin-bottom:0}}
 @media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content h1.hero__title{font-size:44px}.choices article{padding:22px}}
+
+.mgi-values{padding:clamp(36px,5vw,76px) 0;background:#fff}
+.mgi-values .container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mgi-values article{background:#043147;border-radius:20px;padding:34px clamp(22px,2vw,34px) 38px;box-shadow:0 9px 24px #10245720}
+.mgi-values svg{display:block;margin:0 auto 20px}
+.mgi-values h2{font-size:clamp(26px,2.2vw,34px);color:white;text-align:center;margin:0 0 16px}
+.mgi-values p{font-size:17px;line-height:1.65;color:#edf6ff;margin:0;text-align:left}
+.mgi-values strong{color:#ffda80}
+@media(max-width:991px){.mgi-values .container{grid-template-columns:1fr}.mgi-values article{padding:26px}.mgi-values svg{width:58px;height:58px;margin-bottom:14px}}
