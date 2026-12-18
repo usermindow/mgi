@@ -9,7 +9,7 @@ const parts = ['header','footer','spotlight'].map(name => {
 for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
   let html=fs.readFileSync(file,'utf8');
   for(const {name,start,end,markup} of parts){
-    if(name==="spotlight" && !["index.html","index-2.html","index-3.html"].includes(file)) continue;
+    if(name==="spotlight" && file!=="index.html") continue;
     const a=html.indexOf(start), b=html.indexOf(end);
     if(a<0 || b<a) throw Error('Missing layout markers in '+file);
     html=html.slice(0,a)+markup+html.slice(b+end.length);
