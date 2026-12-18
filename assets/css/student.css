@@ -34,10 +34,10 @@ html{scroll-padding-top:110px}
 @media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content h1.hero__title{font-size:44px}.choices article{padding:22px}}
 
 .mgi-values{padding:32px 0;background:white}
-.mgi-values .container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mgi-values .container{display:flex;flex-flow:row nowrap;gap:16px}.mgi-values .container>article{flex:1 1 0;min-width:0}
 .mgi-values article{display:flex;flex-direction:column;align-items:flex-start;background:#043147;border-radius:16px;padding:20px 24px;box-shadow:0 5px 16px #10245714}
 .mgi-values h2{display:flex;align-items:center;gap:13px;font-size:23px;color:white;margin:0}
-.mgi-values svg{width:42px;height:42px;flex:none}
+.mgi-values svg{width:48px;height:48px;flex:none}
 .mgi-values article p{font-size:16px;line-height:1.5;color:#e1eef6;margin:12px 0 8px}
 .mgi-values .value-more{margin-top:auto;padding:5px 0;background:none;border:0;font-weight:600;color:#ffda80}
 .mgi-values .value-more:hover{text-decoration:underline}
@@ -49,5 +49,5 @@ html{scroll-padding-top:110px}
 .mgi-values dialog strong{color:#2047c8}
 .mgi-values .value-close{position:absolute;top:21px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff20;color:white;font-size:28px;line-height:1}
 body:has(.mgi-values dialog[open]){overflow:hidden}
-@media(max-width:991px){.mgi-values article{padding:16px}.mgi-values h2{font-size:20px;gap:9px}.mgi-values svg{width:34px;height:34px}}
-@media(max-width:767px){.mgi-values .container{grid-template-columns:1fr;gap:12px}.mgi-values{padding:22px 0}.mgi-values article p{margin:8px 0 4px}}
+@media(max-width:991px){.mgi-values article{padding:16px}.mgi-values h2{font-size:20px;gap:9px}.mgi-values svg{width:38px;height:38px}}
+@media(max-width:767px){.mgi-values .container{gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;padding-block:8px;scrollbar-width:thin;scrollbar-color:#87a9bb #edf4f9}.mgi-values .container>article{flex:0 0 min(80%,290px);scroll-snap-align:start}.mgi-values{padding:22px 0}.mgi-values article p{margin:8px 0 4px}}
