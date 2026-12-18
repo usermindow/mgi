@@ -4,8 +4,9 @@ footer img[src$="/minerva-blue.svg"],img.logo-white[src$="/minerva-blue.svg"]{ba
 .header__left{align-items:center}
 .header__left .logo{flex:none}
 .header__left .logo a{display:block;line-height:0}
-.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(180px,14vw,224px);max-width:none;height:auto}
-.header__left .header__category{margin-left:16px;padding-left:16px;padding-top:0}
-@media(max-width:1399px){.header__left .header__category{display:none!important}}
+.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(220px,18vw,282px);height:auto;max-width:none;vertical-align:middle;border-radius:6px}
+.header__area .row>.brand-column{flex:0 0 auto;width:auto}
+.header__area .row>.menu-column{flex:1 1 0%;width:auto;min-width:0}
+@media(max-width:1499px){.header__right .header__search{margin-left:22px}.header__right .header__search input{width:184px}.header__right .main-menu>nav>ul>li+li{margin-left:22px}}
 @media(max-width:991px){.header__right .header__search{display:none!important}}
-@media(max-width:575px){.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(134px,42vw,178px)}}
+@media(max-width:575px){.header__area .header__left .logo img[src$="/minerva-blue.svg"]{width:clamp(160px,55vw,215px)}.header__right .sidebar__menu{margin-left:0}}
