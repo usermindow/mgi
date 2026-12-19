@@ -1,22 +1,55 @@
 'use client'
-import {useState} from 'react'
+import {useState,useEffect,useRef} from 'react'
+import './admin.css'
+const statuses=['New','Contacted','Reviewed','Closed']
+const name=r=>r.details['Student name']||[r.details['First name'],r.details['Last name']].join(' ')
+const ref=r=>r.id.slice(0,8).toUpperCase()
+const date=r=>new Date(r.created.replace(' ','T')+'Z').toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})
+function download(rows){
+ const fields=[...new Set(rows.flatMap(r=>Object.keys(r.details)))]
+ const lines=[['Reference','Submitted (IST)','Type','Status',...fields],...rows.map(r=>[ref(r),date(r),r.kind,r.status,...fields.map(k=>r.details[k]||'')])]
+ const csv=lines.map(line=>line.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
+ a.download='Minerva-admissions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
 export default function Admin(){
- const [rows,setRows]=useState(null),[filter,search]=useState(''),[msg,message]=useState('')
+ const [rows,set]=useState([]),[busy,wait]=useState(true),[error,warn]=useState(''),[q,search]=useState(''),[kind,tab]=useState(''),[status,filter]=useState(''),[course,choose]=useState(''),[id,select]=useState(''),[page,go]=useState(0)
+ const dialog=useRef(null)
  async function load(update){
-  const res=await fetch('/api/staff',{method:update?'POST':'GET',headers:{'X-Minerva':'staff'},body:update?JSON.stringify(update):undefined})
-  if(!res.ok)return message('Unable to load records. Check access and retry.')
-  setRows(await res.json());message('')
+  wait(true);warn('')
+  try{
+   const res=await fetch('/api/staff',{cache:'no-store',method:update?'POST':'GET',headers:{'X-Minerva':'staff'},body:update?JSON.stringify(update):undefined})
+   if(!res.ok)throw Error()
+   set(await res.json());go(0)
+  }catch{warn(update?'Status could not be saved. Please retry.':'Could not load records. Refresh to retry.')}
+  finally{wait(false)}
  }
- return <main style={{maxWidth:950,margin:'5vh auto',padding:22,fontFamily:'system-ui',color:'#102457'}}>
- <style>{'button,input,select{padding:12px;margin:5px;border:1px solid #bccce6;border-radius:7px}button{background:#234bea;color:white;cursor:pointer}details{padding:18px;background:#f1f5ff;margin:12px 0;overflow-wrap:anywhere}summary{cursor:pointer}dt{font-weight:bold}dd{margin:0 0 10px}'}</style>
- <h1>Minerva admissions</h1><button onClick={()=>load()}>{rows?'Refresh':'Open inbox'}</button>
- <input placeholder="Name, course or reference" onChange={e=>search(e.target.value.toLowerCase())}/><p>{msg}</p>
- {rows?.length===0&&<p>No submissions yet.</p>}
- {rows?.filter(r=>JSON.stringify(r).toLowerCase().includes(filter)).map(r=><details key={r.id}>
- <summary>{r.id.slice(0,8).toUpperCase()} · {r.kind} · {r.details['Student name']||r.details['First name']} · {r.details.Course} · {r.status}</summary>
- <p>{r.created} UTC</p>
- <select value={r.status} onChange={e=>load({id:r.id,status:e.target.value})}>{['New','Contacted','Reviewed','Closed'].map(x=><option key={x}>{x}</option>)}</select>
- {r.mime&&<p><a href={'/api/staff?photo='+r.id}>View passport photo</a></p>}
- <dl>{Object.entries(r.details).map(([k,v])=>v&&<div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
- </details>)}</main>
+ useEffect(()=>{load()},[])
+ const active=rows.find(r=>r.id===id)
+ const matching=rows.filter(r=>(!kind||kind===r.kind)&&(!status||r.status===status)&&(!course||r.details.Course===course)&&[r.id,r.status,name(r),...Object.values(r.details)].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+ function reset(k='',s=''){tab(k);filter(s);choose('');search('');go(0)}
+ const metrics=[['All submissions','',''],['Enquiries','Enquiry',''],['Applications','Application',''],['Awaiting contact','','New']]
+ return <>
+ <header><img src="/assets/img/logo/minerva.png" alt="Minerva Group of Institutions"/><a href="/" target="_blank">View website ↗</a><b>Admissions team</b></header>
+ <main><section><div><small>MINERVA  /  STAFF PORTAL</small><h1>Admissions dashboard</h1></div>
+ <button disabled={busy} onClick={()=>load()}>↻ Refresh</button><button className="primary" disabled={!matching.length||busy} onClick={()=>download(matching)}>↓ Export CSV</button></section>
+ <nav>{metrics.map(([title,k,s],i)=><button key={title} aria-pressed={kind===k&&status===s} onClick={()=>reset(k,s)}><i>{['▦','✉','▤','◷'][i]}</i>{title}<strong>{busy?'…':rows.filter(r=>(!k||k===r.kind)&&(!s||s===r.status)).length}</strong></button>)}</nav>
+ <article><section><h2>{kind?kind==='Application'?'Applications':'Enquiries':'Student records'} · {matching.length}</h2><button onClick={()=>reset()}>Clear filters</button></section>
+ <section className="filters"><input type="search" aria-label="Find a student" placeholder="Search name, mobile, email or reference" value={q} onChange={e=>{search(e.target.value);go(0)}}/>
+ <select aria-label="Course" value={course} onChange={e=>{choose(e.target.value);go(0)}}><option value="">All courses</option>{[...new Set(rows.map(r=>r.details.Course))].sort().map(x=><option key={x}>{x}</option>)}</select>
+ <select aria-label="Status" value={status} onChange={e=>{filter(e.target.value);go(0)}}><option value="">All statuses</option>{statuses.map(x=><option key={x}>{x}</option>)}</select></section>
+ {error&&<p role="alert">{error}</p>}
+ <div className="scroll"><table><thead><tr>{['Student / Ref','Contact','Course','Type','Received · IST','Status','Profile'].map(t=><th key={t}>{t}</th>)}</tr></thead>
+ <tbody>{matching.slice(page*15,page*15+15).map(r=><tr key={r.id}><td><b>{name(r)}</b><br/>{ref(r)}</td><td><a href={'tel:'+r.details.Mobile}>{r.details.Mobile}</a><br/>{r.details.Email}</td><td>{r.details.Course}</td><td>{r.kind}</td><td>{date(r)}</td><td><em className={r.status}>{r.status}</em></td><td><button onClick={()=>{select(r.id);dialog.current.showModal()}}>View →</button></td></tr>)}</tbody></table></div>
+ {!matching.length&&!error&&<div className="empty"><i>✉</i><h2>{busy?'Loading records…':rows.length?'No matching students':'No submissions yet'}</h2><p>{rows.length?'Try another search or clear the filters.':'Student details appear here after an enquiry or application is submitted.'}</p></div>}
+ {matching.length>15&&<section><button disabled={!page} onClick={()=>go(page-1)}>Previous</button> Page {page+1} of {Math.ceil(matching.length/15)} <button disabled={(page+1)*15>=matching.length} onClick={()=>go(page+1)}>Next</button></section>}
+ </article></main>
+ <dialog ref={dialog} aria-label="Student profile">{active&&<><section><small>{active.kind} · {ref(active)}</small><button onClick={()=>dialog.current.close()}>Close ×</button></section>
+ {active.mime&&<img className="photo" src={'/api/staff?photo='+active.id} alt="Passport"/>}
+ <h2>{name(active)}</h2><p>{active.details.Course}</p><p>{date(active)} IST</p>
+ <section><a href={'tel:'+active.details.Mobile}>Call student</a><a href={'mailto:'+active.details.Email}>Email student</a>
+ <select aria-label="Update status" disabled={busy} value={active.status} onChange={e=>load({id,status:e.target.value})}>{statuses.map(x=><option key={x}>{x}</option>)}</select></section>
+ {error&&<p role="alert">{error}</p>}
+ <dl>{Object.entries(active.details).filter(([k,v])=>v&&k!=='kind').map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></>}</dialog></>
 }
