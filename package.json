@@ -1,0 +1,1 @@
+{"name":"minerva","private":true,"scripts":{"build":"next build --webpack","start":"next start","dev":"next dev --webpack"},"dependencies":{"next":"16.5.3","react":"19.3.1","react-dom":"19.3.1"}}
