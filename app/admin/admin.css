@@ -19,3 +19,19 @@ main{width:94%;margin:26px auto}
 @media(max-width:1050px){body{padding:0}.rail{display:none}.toggle{display:block}header{height:68px;justify-content:space-between}}
 @media(max-width:640px){header small{display:none}main{width:92%}}
 
+
+@media(max-width:900px){
+ .scroll thead{display:none}
+ .scroll table,.scroll tbody{display:block}
+ .scroll tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid #dce4f0;padding:12px}
+ .scroll td{display:block;border:none;min-width:0;max-width:none;padding:5px;grid-column:1/-1}
+ .scroll td:first-child{grid-column:1}
+ .scroll td:nth-child(6){grid-column:2;grid-row:1}
+ .scroll td:nth-child(7){grid-column:2;grid-row:5}
+ .scroll td:nth-child(5){grid-column:1;grid-row:5}
+ .scroll td:nth-child(4){grid-row:2;color:#214de0}
+ input,select{font-size:16px}
+ .filters input{width:100%;min-width:0;flex-basis:100%}
+ dialog section{flex-wrap:wrap}
+}
+
