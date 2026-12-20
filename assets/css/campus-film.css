@@ -9,7 +9,7 @@
 .film-caption a{background:white;color:#122958}
 .film-buttons{right:6%;display:flex;gap:10px}
 .film-buttons button{background:#081b38bb;border:1px solid #ffffffa6;color:white}
-.film-buttons .film-play{width:46px;padding:0}
+.film-buttons .film-play,.film-buttons .film-audio{width:46px;padding:0}
 .campus-film :focus-visible{outline:3px solid #ffbc32;outline-offset:3px}
 @media(max-width:767px){.campus-film{height:clamp(360px,68svh,570px)}.film-buttons{top:16px;bottom:auto;right:14px}.film-caption{bottom:26px}.film-caption h1{font-size:clamp(29px,8.6vw,49px)}.film-caption small{font-size:10px}.film-buttons button{font-size:14px;padding:0 14px}}
 
@@ -20,6 +20,6 @@
  .film-caption{left:12px;bottom:14px}
  .film-caption h1{margin:4px 0 12px}
  .film-caption a,.film-buttons button{padding:0 11px;font-size:13px;height:42px}
- .film-buttons .film-play{width:42px}
+ .film-buttons .film-play,.film-buttons .film-audio{width:42px}
  .campus-film:before{background:linear-gradient(0deg,#021437ee,transparent 65%)}
 }
