@@ -1,0 +1,20 @@
+(()=>{
+ const galleries={'programme-2.html':"<figure><video controls playsinline preload=\"none\" aria-label=\"Inside the Fine Arts studio, silent video\" poster=\"assets/media/fine-arts-studio.jpg\" src=\"assets/media/fine-arts-studio.mp4\"></video><figcaption><small>0:40 &nbsp; / &nbsp; Silent film</small><h3>Inside the Fine Arts studio</h3><p>Watch a student add fine details to a portrait, surrounded by paintings on the studio wall.</p></figcaption></figure><figure><video controls playsinline preload=\"none\" aria-label=\"A tree across the corridor, silent video\" poster=\"assets/media/fine-arts-mural.jpg\" src=\"assets/media/fine-arts-mural.mp4\"></video>\n<figcaption><small>0:42 &nbsp; / &nbsp; Silent film</small><h3>A tree across the corridor</h3><p>Follow the branches to spot painted flowers, patterns and hanging ornaments.</p></figcaption></figure><figure><video controls playsinline preload=\"none\" aria-label=\"A figure in the hive, silent video\" poster=\"assets/media/fine-arts-bee.jpg\" src=\"assets/media/fine-arts-bee.mp4\"></video>\n<figcaption><small>0:27 &nbsp; / &nbsp; Silent film</small><h3>A figure in the hive</h3><p>Watch the view widen from a swirl of colour to reveal wings, stripes and a honeycomb backdrop.</p></figcaption></figure>"}
+ const section=document.getElementById('why-minerva')
+ const picker=section.querySelector('select'), grid=section.querySelector('.art-films'), soon=section.querySelector('.film-soon')
+ const buttons=section.querySelectorAll('[data-film]')
+ function show(course){
+  picker.value=course
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.film===course)))
+  grid.querySelectorAll('video').forEach(v=>v.pause())
+  grid.innerHTML=galleries[course]||''
+  grid.hidden=!galleries[course]
+  soon.hidden=!grid.hidden
+  soon.querySelector('p').textContent=picker.selectedOptions[0].text
+  soon.querySelector('a').href=course
+ }
+ buttons.forEach(btn=>btn.onclick=()=>show(btn.dataset.film))
+ picker.onchange=()=>show(picker.value)
+ grid.addEventListener('play',e=>grid.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true)
+ show(picker.value)
+})()
