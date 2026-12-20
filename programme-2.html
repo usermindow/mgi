@@ -37,6 +37,11 @@
 .art-films figcaption{padding:20px}
 .art-films h3{font-size:22px;margin:6px 0}
 .art-films p{margin:0}
+</style><style>
+.bfa-film{position:relative;min-width:0;background:#211813}
+.bfa-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bfa-film video:fullscreen{object-fit:contain}
+@media(max-width:799px){.bfa-film{aspect-ratio:16/9}}
 </style></head>
 <body>
 <!--[if lte IE 9]>
@@ -125,7 +130,13 @@
 </div>
 <div class="body-overlay"></div>
 <!-- /shared:header -->
-<main><section class="mi"><div class="container"><div class="programme-feature"><img alt="" src="assets/img/programmes/study-2.jpg" style="object-position:center 35%"/><div class="mid"><small>Undergraduate / Minerva Institute</small><h1>Bachelor of Fine Arts (BFA)</h1><p>Develop a studio practice in drawing, painting and visual composition.</p><div class="project"><strong>Example project</strong><p>Paint the same street at two times of day and compare how light changes the composition.</p></div><a class="e-btn" href="#course-information">View course information ↓</a><a href="course-grid.html#undergraduate">← Browse undergraduate courses</a></div></div></div></section><nav class="fd-nav" aria-label="Course sections"><a href="#course-information">Overview</a><a href="#why-minerva">Why Minerva?</a><a href="#curriculum">Study guide</a><a href="#student-work">Projects</a><a href="#careers">Careers</a><a href="#placements">Placements</a><a href="#admission-cell">Admissions</a><a href="#faq">FAQs</a></nav><section class="study" id="course-information" aria-labelledby="study-title">
+<main><section class="mi"><div class="container"><div class="programme-feature"><div class="bfa-film"><video aria-label="Fine Arts exhibition at Minerva" muted playsinline loop controls poster="assets/media/bfa-exhibition.jpg" src="assets/media/bfa-exhibition.mp4"></video></div>
+<script>
+{
+ const exhibition=document.querySelector('.bfa-film video')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) exhibition.play().catch(()=>{})
+}
+</script><div class="mid"><small>Undergraduate / Minerva Institute</small><h1>Bachelor of Fine Arts (BFA)</h1><p>Develop a studio practice in drawing, painting and visual composition.</p><div class="project"><strong>Example project</strong><p>Paint the same street at two times of day and compare how light changes the composition.</p></div><a class="e-btn" href="#course-information">View course information ↓</a><a href="course-grid.html#undergraduate">← Browse undergraduate courses</a></div></div></div></section><nav class="fd-nav" aria-label="Course sections"><a href="#course-information">Overview</a><a href="#why-minerva">Why Minerva?</a><a href="#curriculum">Study guide</a><a href="#student-work">Projects</a><a href="#careers">Careers</a><a href="#placements">Placements</a><a href="#admission-cell">Admissions</a><a href="#faq">FAQs</a></nav><section class="study" id="course-information" aria-labelledby="study-title">
 <div class="container"><div class="study-info"><div><small>PROGRAMME GUIDE</small><h2 id="study-title">Course information</h2>
 <dl><div><dt>Duration</dt><dd>4 years</dd></div><div><dt>Eligibility</dt><dd>10+2 in any stream</dd></div></dl>
 
