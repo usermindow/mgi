@@ -12,3 +12,14 @@
 .film-buttons .film-play{width:46px;padding:0}
 .campus-film :focus-visible{outline:3px solid #ffbc32;outline-offset:3px}
 @media(max-width:767px){.campus-film{height:clamp(360px,68svh,570px)}.film-buttons{top:16px;bottom:auto;right:14px}.film-caption{bottom:26px}.film-caption h1{font-size:clamp(29px,8.6vw,49px)}.film-caption small{font-size:10px}.film-buttons button{font-size:14px;padding:0 14px}}
+
+.campus-film video{object-position:43% top}
+@media(max-width:767px){
+ .campus-film{height:min(86vw,530px)}
+ .film-buttons{top:auto;bottom:14px;right:10px;gap:6px}
+ .film-caption{left:12px;bottom:14px}
+ .film-caption h1{margin:4px 0 12px}
+ .film-caption a,.film-buttons button{padding:0 11px;font-size:13px;height:42px}
+ .film-buttons .film-play{width:42px}
+ .campus-film:before{background:linear-gradient(0deg,#021437ee,transparent 65%)}
+}
