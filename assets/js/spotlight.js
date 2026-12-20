@@ -5,12 +5,12 @@
  const links = [...root.querySelectorAll('.spot-links button')];
  const play = root.querySelector('.spot-play');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let index = 0, paused = reduced.matches, timer, start;
+ let visible = false, index = 0, paused = reduced.matches, timer, start;
  function schedule(){
    clearInterval(timer);
    play.textContent = paused ? '▶' : 'Ⅱ';
    play.setAttribute('aria-label',paused ? 'Play slides' : 'Pause slides');
-   if (!paused && !document.hidden) timer = setInterval(()=>show(index+1,false),6000);
+   if (visible && !paused && !document.hidden) timer = setInterval(()=>show(index+1,false),6000);
  }
  function show(n,manual=true){
    index=(n+slides.length)%slides.length;
@@ -38,6 +38,7 @@
    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY-start.clientY))show(index+(dx<0?1:-1));
    start=null;
  });
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(root);
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',()=>{paused=reduced.matches;schedule();});
  schedule();
