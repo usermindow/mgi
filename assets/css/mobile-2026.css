@@ -14,7 +14,8 @@
 @media(max-width:991px){.visit{grid-template-columns:1fr;gap:20px}.visit>div{min-width:0}}
 @media(max-width:767px){
  html{scroll-padding-top:82px}
- body .sidebar__area{width:min(390px,100vw);padding:24px;overscroll-behavior:contain}
+ body .sidebar__area{width:min(390px,100vw);right:calc(-1 * min(390px,100vw) - 24px);padding:24px;overscroll-behavior:contain}
+ body .sidebar__area.sidebar-opened{right:0}
  body .sidebar__area .logo img{max-width:75vw}
  body .sidebar__close-btn{min-width:42px;min-height:42px}
  body .sidebar__area .mean-container .mean-nav ul li a{line-height:1.4;overflow-wrap:anywhere}
