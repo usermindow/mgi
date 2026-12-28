@@ -8,8 +8,8 @@
 .home-show button:focus-visible{outline:3px solid orange;outline-offset:-3px}
 .home-show.turquoise{padding:50px 0 32px;min-height:0}
 .turquoise .hero__content-2{margin:0;padding:0}
-.turquoise .hero__content h1.hero__title,.turquoise .hero__content h1.hero__title span{font-size:clamp(40px,4.8vw,76px);color:#10254d;line-height:1.06}
-.turquoise .hero__content h1.hero__title span{color:#1c42cc}
+.turquoise .hero__content :is(h1,h2).hero__title,.turquoise .hero__content :is(h1,h2).hero__title span{font-size:clamp(40px,4.8vw,76px);color:#10254d;line-height:1.06}
+.turquoise .hero__content :is(h1,h2).hero__title span{color:#1c42cc}
 .turquoise .hero__content-2 h4{font-size:18px;line-height:1.5;font-weight:500;margin-bottom:18px}
 .turquoise .hero__search{max-width:440px;margin:20px 0 0}
 .turquoise .hero__search-input input{width:100%;max-width:100%}
@@ -39,7 +39,7 @@
 @media(prefers-reduced-motion:reduce){.home-show *{transition:none!important}}
 
 .turquoise .hero__content .course-cap{display:block;position:static;width:clamp(42px,4.5vw,62px);height:auto;margin:0 0 14px;pointer-events:none}
-.turquoise .course-cap + h1.hero__title{margin-top:0}
+.turquoise .course-cap + :is(h1,h2).hero__title{margin-top:0}
 @media(prefers-reduced-motion:no-preference){
  .turquoise .course-cap{animation:cap-float 3s ease-in-out infinite alternate}
  @keyframes cap-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}

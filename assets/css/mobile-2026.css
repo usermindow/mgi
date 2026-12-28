@@ -1,0 +1,41 @@
+.visit{display:grid;grid-template-columns:1fr 1.15fr;gap:5%;align-items:center;padding-block:clamp(40px,6vw,88px);color:#122342}
+.visit small{font-weight:700;letter-spacing:1.5px;color:var(--accent)}
+.visit h1{font-size:clamp(36px,4.2vw,58px);line-height:1.08;margin:10px 0 20px}
+.visit h2{font-size:22px;margin:20px 0 10px}
+.visit address,.visit p{font-size:17px;color:#40516c;line-height:1.6}
+.visit a:not(.e-btn){color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.visit-phones,.visit-actions{display:flex;flex-wrap:wrap;gap:10px}
+.visit-phones a{border:1px solid #dde2ec;border-radius:10px;padding:10px 13px}
+.visit-email{display:inline-block;padding-block:12px}
+.visit-actions{margin:8px 0 22px}
+.map-panel{border:1px solid #dce2eb;padding:clamp(16px,2vw,28px);border-radius:22px;box-shadow:0 12px 32px #1423480a}
+.map-panel img{width:100%;height:auto;margin-bottom:14px}
+.map-panel h2{margin-top:0}
+@media(max-width:991px){.visit{grid-template-columns:1fr;gap:20px}.visit>div{min-width:0}}
+@media(max-width:767px){
+ html{scroll-padding-top:82px}
+ body .sidebar__area{width:min(390px,100vw);padding:24px;overscroll-behavior:contain}
+ body .sidebar__area .logo img{max-width:75vw}
+ body .sidebar__close-btn{min-width:42px;min-height:42px}
+ body .sidebar__area .mean-container .mean-nav ul li a{line-height:1.4;overflow-wrap:anywhere}
+ .student-footer .container>div,.study-info>div,.fashion-layout>div,.mgi-story article,.mic>a,main .mid,.fd-row article{min-width:0}
+ main h1,main h2,main h3,main a,main dd,main summary,.student-footer a{overflow-wrap:anywhere}
+ main .mid h1{font-size:clamp(26px,7.5vw,38px);line-height:1.15}
+ .visit .e-btn{padding-inline:14px}
+ .visit-phones a{flex:1 0 145px;text-align:center}
+ .visit-phones a:last-child{flex-grow:0}
+ body #booklet{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ body #booklet select{width:100%;text-overflow:ellipsis}
+ .mgi-guide .mgi-panels article img{height:auto}
+ .mgi-guide summary,.advice summary{padding-block:10px}
+ body .enquiry-edge-tab{max-width:32vw;white-space:nowrap}
+ .student-footer a,.student-footer button{min-height:32px}
+ .mgi-social a{padding-block:6px}
+}
+@media(max-width:380px){
+ body #header-sticky .header__left .logo img[src$="/minerva-blue.svg"]{width:43vw}
+ body .enquiry-edge-tab{font-size:12px;padding-inline:7px}
+ .visit-phones a:last-child{flex-grow:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media(max-width:1199px){#header-sticky .main-menu{display:none!important}}

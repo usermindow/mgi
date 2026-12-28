@@ -31,7 +31,7 @@ html{scroll-padding-top:110px}
 .mi .mid .e-btn{padding-inline:16px;height:auto;line-height:1.4;padding-block:15px}
 .header__search input{padding-right:44px}
 @media(max-width:991px){.advice .container,.choices .container>div,.student-footer .container{grid-template-columns:1fr}.talk .container{flex-direction:column;align-items:flex-start}.advice h2{margin-bottom:0}}
-@media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content h1.hero__title{font-size:44px}.choices article{padding:22px}}
+@media(max-width:575px){.header__area .logo img{max-width:145px}.hero__content :is(h1,h2).hero__title{font-size:44px}.choices article{padding:22px}}
 
 .mgi-values{padding:32px 0;background:white}
 .mgi-values .container{display:flex;flex-flow:row nowrap;gap:16px}.mgi-values .container>article{flex:1 1 0;min-width:0}
