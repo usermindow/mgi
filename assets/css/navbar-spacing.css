@@ -22,3 +22,12 @@
   #header-sticky .enquiry-actions { gap:7px; }
   #header-sticky .enquiry-actions .e-btn { padding-inline:10px; font-size:14px; }
 }
+
+/* The programme list remains usable on shorter desktop screens. */
+@media (min-width:1200px) {
+  #header-sticky .programs-menu > .submenu { width:350px; max-height:min(68vh,620px); overflow-y:auto; overscroll-behavior:contain; border-radius:0 0 12px 12px; }
+  #header-sticky .programs-menu > .submenu li { margin:0; }
+  #header-sticky .programs-menu > .submenu li a { display:block; padding:10px 17px; font-size:15px; line-height:1.4; white-space:normal; }
+  #header-sticky .programs-menu .program-group { padding:12px 17px 6px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent,#244bea); background:#f4f6fa; }
+}
+.sidebar__area .program-group { padding:10px 14px; font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent,#244bea); }
