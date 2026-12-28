@@ -3,7 +3,71 @@
 <a href="https://maps.google.com/?q=30.3504561,77.9376311">Manduwala Road, Sudhowala<br>Chakrata Road, Dehradun<br>Uttarakhand, India</a></div>
 <div><h3>About Minerva</h3><a href="about.html">Our institute</a><a href="about.html#mission-vision">Mission &amp; vision</a><a href="about.html#leadership">Leadership messages</a><a href="about.html#faculty">Our Faculty</a><a href="programme-1.html#student-work">Fashion studio</a><a href="about.html#faq">Student guide</a><a href="rules.html">Rules &amp; Regulations</a></div>
 <div><h3>Courses</h3><a href="programme-2.html">Fine Arts</a><a href="programme-1.html">Fashion Designing</a><a href="course-details.html">Animation</a><a href="bsc-it.html">B.Sc. IT</a><a href="bsc-cs.html">B.Sc. Computer Science</a><a href="course-grid.html">All courses →</a></div>
-<div><h3>Quick links</h3><a href="campus-life.html#facilities">Infrastructure &amp; Labs</a><a href="campus-life.html#activities">Co-curricular Activities</a><a href="campus-life.html#testimonials">Student Testimonials</a><a href="placements.html">Training &amp; Placement</a><a href="placements.html#recruiters">Top Recruiters</a><a class="mgi-download" href="assets/downloads/minerva-prospectus.pdf" download="Minerva-Prospectus.pdf"><b aria-hidden="true">↓</b><span>Download Prospectus<small>PDF · 11.9 MB</small></span></a><a href="admission.html">Admissions</a><a href="course-sidebar.html">Browse by qualification</a><a href="index.html#compare">Compare courses</a><a href="contact.html">Contact us</a><button type="button" data-enquiry-open>Enquiry now</button></div>
+<div><h3>Quick links</h3><a href="campus-life.html#facilities">Infrastructure &amp; Labs</a><a href="campus-life.html#activities">Co-curricular Activities</a><a href="campus-life.html#testimonials">Student Testimonials</a><a href="placements.html">Training &amp; Placement</a><a href="placements.html#recruiters">Top Recruiters</a><a class="mgi-download" href="#booklet" aria-haspopup="dialog"><b aria-hidden="true">↓</b><span>Download Prospectus<small>2026 · PDF · 19.2 MB</small></span></a><a href="admission.html">Admissions</a><a href="course-sidebar.html">Browse by qualification</a><a href="index.html#compare">Compare courses</a><a href="contact.html">Contact us</a><button type="button" data-enquiry-open>Enquiry now</button></div>
 <div><h3>Reach us</h3><a href="tel:+919458312005">+91 94583 12005</a><a href="tel:+919458312006">+91 94583 12006</a><a href="tel:+919458312007">+91 94583 12007</a><a href="mailto:mimtddn@gmail.com">mimtddn@gmail.com</a><a href="mailto:minerva.dehradun@gmail.com">minerva.dehradun@gmail.com</a></div>
 <div class="mgi-social"><span>© Minerva Group of Institutions</span><a href="https://wa.me/919458312006">WhatsApp</a><a href="https://www.facebook.com/minervainstitutedehradun">Facebook</a><a href="https://www.instagram.com/minervainstitute/">Instagram</a><a href="https://www.linkedin.com/company/10150086/">LinkedIn</a></div>
-</div></footer>
+</div></footer><style>
+#booklet{position:fixed;inset:0;margin:auto;width:min(440px,94vw);max-height:94dvh;padding:clamp(18px,4vw,28px);border:0;border-radius:20px;background:white;color:#132447;box-shadow:0 18px 65px #07173345;overflow:auto}
+#booklet::backdrop{background:#08162fc2;backdrop-filter:blur(5px)}
+#booklet h2{font-size:27px;margin:6px 0 15px;line-height:1.15}
+#booklet small{font-weight:700;font-size:13px;color:var(--accent)}
+#booklet label{display:block;margin:10px 0;font-size:15px;font-weight:600;line-height:1.4}
+#booklet input:not([type=checkbox]),#booklet select{display:block;border:1px solid #cad4e3;border-radius:9px;padding:8px 12px;width:100%;min-width:0;height:44px;font-size:16px;margin-top:4px;color:#122342;background:white}
+#booklet .agree{display:flex;gap:9px;font-weight:400;font-size:14px;margin:16px 0}
+#booklet input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--accent);margin-top:1px}
+#booklet button[type=submit],#booklet a{background:var(--accent);color:white;padding:12px;border-radius:9px;width:100%;font-size:16px;line-height:1.5;font-weight:700;text-align:center}
+#booklet button:disabled{opacity:.7}
+#booklet [data-dismiss]{position:absolute;right:12px;top:10px;background:white;color:#122342;font-size:26px;width:36px;height:36px}
+#booklet p{font-size:14px;line-height:1.4;color:#263757;margin:10px 0}
+#booklet p:empty{display:none}
+#booklet a:not([hidden]){display:block}
+</style>
+<dialog id="booklet" aria-labelledby="booklet-title">
+<button type="button" data-dismiss aria-label="Close prospectus form">×</button>
+<small>MINERVA · 2026 &nbsp; / &nbsp; PDF · 19.2 MB</small>
+<h2 id="booklet-title">Download Prospectus</h2>
+<form method="post" action="/api/prospectus">
+<label>Full name<input name="student" autocomplete="name" maxlength="80" minlength="2" required></label>
+<label>Mobile number (+91)<input name="phone" type="tel" autocomplete="tel" maxlength="18" placeholder="10-digit mobile number" required></label>
+<label>Course of interest<select name="Course" required></select></label>
+<label class="agree"><input type="checkbox" name="consent" required>I agree that Minerva may save my details and contact me about the prospectus and admissions.</label>
+<button type="submit">Download PDF ↓</button>
+</form>
+<p role="status" aria-live="polite"></p>
+<a hidden download="Minerva-Prospectus-2026.pdf">Save PDF ↓</a>
+</dialog>
+<script>
+(()=>{
+ const modal=document.getElementById('booklet'),form=modal.querySelector('form'),message=modal.querySelector('p'),save=modal.querySelector('a'),submit=form.querySelector('[type=submit]')
+ form.elements.Course.add(new Option('Still deciding','Still deciding'),1)
+ document.querySelectorAll('.mgi-download').forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault()
+  modal.showModal()
+ }))
+ modal.querySelector('[data-dismiss]').onclick=()=>modal.close()
+ modal.addEventListener('close',()=>{if(!submit.disabled)form.reset()})
+ form.onsubmit=async event=>{
+  event.preventDefault()
+  if(submit.disabled)return
+  submit.disabled=true
+  message.textContent='Preparing your prospectus…'
+  try{
+   const res=await fetch('/api/prospectus',{method:'POST',headers:{'Content-Type':'application/json','X-Minerva':'prospectus'},body:JSON.stringify({
+    name:form.elements.student.value,mobile:form.elements.phone.value,course:form.elements.Course.value,consent:form.elements.consent.checked
+   })})
+   if(!res.ok){message.textContent=(await res.json()).error;return}
+   if(res.headers.get('Content-Type')!=='application/pdf')throw Error()
+   message.textContent='Downloading the 40-page PDF…'
+   const pdf=await res.blob()
+   if(!pdf.size)throw Error()
+   save.href=URL.createObjectURL(pdf)
+   form.reset()
+   form.hidden=true
+   save.hidden=false
+   message.textContent='Your prospectus is ready. If the download did not start, tap Save PDF.'
+   if(modal.open)save.click()
+  }catch{message.textContent='Download interrupted. Check your connection and try again.'}
+  finally{submit.disabled=false}
+ }
+})()
+</script>

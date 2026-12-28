@@ -31,12 +31,12 @@ export default function Admin(){
  function reset(k='',s=''){tab(k);filter(s);choose('');search('');go(0)}
  const metrics=[['All submissions','',''],['Enquiries','Enquiry',''],['Applications','Application',''],['Awaiting contact','','New']]
  const menu=useRef(null)
- const links=[['Dashboard','',''],...metrics.slice(1),...statuses.slice(1).map(s=>[s,'',s])]
+ const links=[['Dashboard','',''],...metrics.slice(1,3),['Prospectus Requests','Prospectus',''],metrics[3],...statuses.slice(1).map(s=>[s,'',s])]
  const current=links.find(([,k,s])=>kind?k===kind:s===status&&!k)[0]
- const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M2 5h20v14H2z M2 5l10 8 10-8','M5 2h10l4 4v16H5z M9 11h6M9 15h6','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2','M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5Q5 22 3 4z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6','M3 4h18v4H3z M5 8v12h14V8 M10 12h4']
+ const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M2 5h20v14H2z M2 5l10 8 10-8','M5 2h10l4 4v16H5z M9 11h6M9 15h6','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2','M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5Q5 22 3 4z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6','M3 4h18v4H3z M5 8v12h14V8 M10 12h4']
  const sidebar=<div className="menuList" role="navigation" aria-label="Admissions">
  {links.map(([label,k,s],i)=><div key={label}>
- {(i===0||i===3)&&<small>{i?'Follow-up':'Workspace'}</small>}
+ {(i===0||i===4)&&<small>{i?'Follow-up':'Workspace'}</small>}
  <button aria-current={current===label?'page':undefined} onClick={()=>{reset(k,s);menu.current.close();window.scrollTo(0,0)}}>
  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={icons[i]}/></svg>
  {label}<span>{busy?'…':rows.filter(r=>(!k||r.kind===k)&&(!s||r.status===s)).length}</span></button></div>)}
@@ -55,7 +55,7 @@ export default function Admin(){
  {error&&<p role="alert">{error}</p>}
  <div className="scroll"><table><thead><tr>{['Student / Ref','Contact','Course','Type','Received · IST','Status','Profile'].map(t=><th key={t}>{t}</th>)}</tr></thead>
  <tbody>{matching.slice(page*15,page*15+15).map(r=><tr key={r.id}><td><b>{name(r)}</b><br/>{ref(r)}</td><td><a href={'tel:'+r.details.Mobile}>{r.details.Mobile}</a><br/>{r.details.Email}</td><td>{r.details.Course}</td><td>{r.kind}</td><td>{date(r)}</td><td><em className={r.status}>{r.status}</em></td><td><button onClick={()=>{select(r.id);dialog.current.showModal()}}>View →</button></td></tr>)}</tbody></table></div>
- {!matching.length&&!error&&<div className="empty"><i>✉</i><h2>{busy?'Loading records…':rows.length?'No matching students':'No submissions yet'}</h2><p>{rows.length?'Try another search or clear the filters.':'Student details appear here after an enquiry or application is submitted.'}</p></div>}
+ {!matching.length&&!error&&<div className="empty"><i>✉</i><h2>{busy?'Loading records…':rows.length?'No matching students':'No submissions yet'}</h2><p>{rows.length?'Try another search or clear the filters.':'Student details appear here after an enquiry, prospectus request or application is submitted.'}</p></div>}
  {matching.length>15&&<section><button disabled={!page} onClick={()=>go(page-1)}>Previous</button> Page {page+1} of {Math.ceil(matching.length/15)} <button disabled={(page+1)*15>=matching.length} onClick={()=>go(page+1)}>Next</button></section>}
  </article></main>
  <dialog ref={dialog} aria-label="Student profile">{active&&<><section><small>{active.kind} · {ref(active)}</small><button onClick={()=>dialog.current.close()}>Close ×</button></section>
