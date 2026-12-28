@@ -13,6 +13,22 @@
   #header-sticky .enquiry-actions { gap:10px; }
   #header-sticky .enquiry-actions .e-btn { padding-inline:clamp(12px,1.1vw,20px); font-size:15px; }
   #header-sticky .header__left .logo img[src$="/minerva-blue.svg"] { width:clamp(205px,17vw,282px); }
+
+  /* Qualification links stay compact. Courses open beside the selected group. */
+  #header-sticky .programs-menu > .submenu { width:205px; max-height:none; overflow:visible; padding:6px 0; border-radius:0 0 10px 10px; }
+  #header-sticky .programs-menu > .submenu > li { position:static; display:block; width:100%; margin:0; }
+  #header-sticky .programs-menu > .submenu > li > a { display:flex; align-items:center; justify-content:space-between; width:100%; padding:11px 16px; font-size:15px; line-height:1.4; white-space:normal; }
+  #header-sticky .programs-menu .program-category > a::after { content:"›"; font-size:20px; line-height:1; margin-left:8px; }
+  #header-sticky .programs-menu .program-category:hover > a,
+  #header-sticky .programs-menu .program-category:focus-within > a { color:var(--accent,#244bea); background:#f4f6fa; }
+  #header-sticky .programs-menu .program-courses { display:none; position:absolute; top:0; left:100%; width:clamp(300px,29vw,450px); min-height:100%; max-height:65vh; overflow:auto; overscroll-behavior:contain; margin:0; padding:6px 0; background:#fff; border-left:1px solid #dfe3eb; border-radius:0 10px 10px 0; box-shadow:0 14px 35px #15244020; list-style:none; }
+  #header-sticky .programs-menu .program-category:hover > .program-courses,
+  #header-sticky .programs-menu .submenu:not(:has(> .program-category:hover)) > .program-category:focus-within > .program-courses { display:block; }
+  #header-sticky .programs-menu .program-courses li { display:block; position:static; width:100%; margin:0; border-bottom:1px solid #e6e8ee; }
+  #header-sticky .programs-menu .program-courses li:last-child { border-bottom:0; }
+  #header-sticky .programs-menu .program-courses a { display:block; width:100%; padding:10px 16px; font-size:15px; line-height:1.4; white-space:normal; }
+  #header-sticky .programs-menu .program-courses a::before,
+  #header-sticky .programs-menu .program-category > a::before { display:none; }
 }
 @media (min-width:1200px) and (max-width:1350px) {
   #header-sticky .container-fluid { padding-inline:20px; }
@@ -21,13 +37,13 @@
   #header-sticky .main-menu > nav > ul > li > a { padding-inline:5px; }
   #header-sticky .enquiry-actions { gap:7px; }
   #header-sticky .enquiry-actions .e-btn { padding-inline:10px; font-size:14px; }
+  #header-sticky .programs-menu > .submenu { width:180px; }
 }
 
-/* The programme list remains usable on shorter desktop screens. */
 @media (min-width:1200px) {
-  #header-sticky .programs-menu > .submenu { width:350px; max-height:min(68vh,620px); overflow-y:auto; overscroll-behavior:contain; border-radius:0 0 12px 12px; }
-  #header-sticky .programs-menu > .submenu li { margin:0; }
-  #header-sticky .programs-menu > .submenu li a { display:block; padding:10px 17px; font-size:15px; line-height:1.4; white-space:normal; }
-  #header-sticky .programs-menu .program-group { padding:12px 17px 6px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent,#244bea); background:#f4f6fa; }
+  #header-sticky .programs-menu .program-diploma > .program-courses { width:clamp(430px,37vw,570px); grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; }
+  #header-sticky .programs-menu .program-diploma:hover > .program-courses,
+  #header-sticky .programs-menu .submenu:not(:has(> .program-category:hover)) > .program-diploma:focus-within > .program-courses { display:grid; }
+  #header-sticky .programs-menu .program-diploma .program-courses li { border-bottom:1px solid #e6e8ee; }
+  #header-sticky .programs-menu .program-diploma .program-courses a { font-size:14px; }
 }
-.sidebar__area .program-group { padding:10px 14px; font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent,#244bea); }
