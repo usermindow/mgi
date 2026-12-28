@@ -50,6 +50,27 @@
 .life video{display:block;width:100%;max-height:75vh}
 @media(max-width:991px){.life-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:575px){.life-grid{display:block}.life article,.life article:first-child{min-height:245px;margin-bottom:16px}}
+</style><style>
+.mgi-guide{color:#142342;padding-block:clamp(36px,5vw,80px);scroll-margin-top:100px}
+.mgi-guide h1,.mgi-guide h2{font-size:clamp(32px,4vw,50px);line-height:1.1;margin:10px 0 20px}
+.mgi-guide h3{font-size:22px;line-height:1.2;margin:6px 0 12px}
+.mgi-guide p{color:#455575;line-height:1.65;max-width:75ch;font-size:17px}
+.mgi-guide small{font-weight:700;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase}
+.mgi-guide img{display:block;width:100%;height:auto}
+.mgi-panels,.mgi-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0}
+.mgi-panels article,.mgi-partners div{border-radius:16px;overflow:hidden;background:white;border:1px solid #dde3ef}
+.mgi-panels article>div{padding:22px}
+.mgi-panels article img{aspect-ratio:1.55;object-fit:cover}
+.mgi-panels p{font-size:16px;margin:0}
+.mgi-guide details{padding:18px 0;border-bottom:1px solid #dae1ec}
+.mgi-guide summary{font-weight:700;font-size:19px;cursor:pointer}
+.mgi-guide details p{margin:10px 0}
+.mgi-partners{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mgi-partners div{padding:12px;display:grid;place-items:center}
+.mgi-partners img{height:84px;object-fit:contain}
+.mgi-guide #recruiters{scroll-margin-top:122px;margin-top:60px}
+@media(max-width:950px){.mgi-partners{grid-template-columns:repeat(3,minmax(0,1fr))}.mgi-panels{grid-template-columns:1fr}.mgi-panels article img{max-height:350px}}
+@media(max-width:560px){.mgi-partners{grid-template-columns:repeat(2,minmax(0,1fr))}.mgi-partners img{height:64px}}
 </style></head>
 <body>
 <!--[if lte IE 9]>
@@ -80,7 +101,7 @@
 <div class="container">
 <small>MINERVA &nbsp; / &nbsp; DEHRADUN</small>
 <h1>Campus Life</h1>
-<p>Fly over campus, step inside the Fine Arts studio and see what students bring to the exhibition floor.</p>
+<p>Fly over campus, step inside the Fine Arts studio and see what students bring to the exhibition floor.</p><a class="e-btn mb-30" href="#facilities">Explore facilities ↓</a>
 <div class="life-grid">
 <article>
 <button type="button" data-clip="minerva-dehradun-campus-drone-tour" aria-label="Play A flight over Minerva">
@@ -115,7 +136,7 @@
 </div>
 </div>
 <dialog aria-labelledby="film-title"><div><strong id="film-title"></strong><button aria-label="Close video" type="button">×</button></div><video controls playsinline></video></dialog>
-</main>
+<section id="facilities" class="container mgi-guide"><small>Inside the campus</small><h2>Infrastructure &amp; facilities</h2><div class="mgi-panels"><article><img src="assets/media/prospectus-2026/computer-lab.jpg" alt="Students at computer workstations in the Minerva lab" loading="lazy"><div><h3>Computer lab</h3><p>Practise programming, software development and computer applications on workstations connected to high-speed broadband.</p></div></article><article><img src="assets/media/fine-arts-studio.jpg" loading="lazy" alt="Painting in the Fine Arts studio"><div><h3>Labs &amp; studios</h3><p>Explore pattern making, garment construction, printing, dyeing and computer-aided design in the fashion lab. Separate 2D, 3D and art studios support animation and fine arts.</p></div></article><article><img src="assets/media/prospectus-2026/library.jpg" alt="Students studying at tables in the Minerva library" loading="lazy"><div><h3>Library</h3><p>Read beyond your course textbooks with subject journals, reference books, magazines and newspapers.</p></div></article></div><details><summary>Classrooms</summary><p>Wi-Fi, smartboards, LCD projectors and audiovisual equipment support lessons and presentations.</p></details><details><summary>Hostels &amp; cafeteria</summary><p>Separate hostels for boys and girls offer furnished rooms, dining and reading spaces, and round-the-clock security. The cafeteria serves meals, snacks and drinks.</p></details><details><summary>Transport</summary><p>College buses cover major routes across Dehradun. Ask admissions about your nearest stop and current timings.</p></details><details><summary>Arihant Hospital &amp; campus infirmary</summary><p>Minerva identifies Arihant Hospital as its parent hospital. On campus, doctors and nurses provide primary care and first aid in the infirmary.</p></details><details><summary>Sports</summary><p>Students can take part in cricket, football, volleyball, basketball, kabaddi, kho-kho, badminton and chess. Annual Sports Day brings teams together across campus.</p></details></section></main>
 <script>
 {
  const modal=document.querySelector('.life dialog'), player=modal.querySelector('video')
